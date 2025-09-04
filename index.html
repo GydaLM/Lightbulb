@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lyspære</title>
+    <style>
+        .divClass{
+            background-color: grey;
+            height: 100px;
+            width: 100px;
+            border-radius: 3em;
+        }
+        button{
+            border: groove;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <section id="sectionID"></section>
+    <script>
+        const section1 = document.getElementById('sectionID');
+        let lightStatusOn = false;
+        
+        drawLightbulb()
+        function drawLightbulb(){
+            section1.innerHTML = /*HTML*/ `
+            <div id="divID" class="divClass"></div>
+            <br>
+            <button onclick="lightOnOff(this)">Turn on light</button>
+            `
+        }
+
+        const div1 = document.getElementById('divID');
+
+        function lightOnOff(switchClicked){
+            if(lightStatusOn == false){
+                div1.style.backgroundColor = "yellow";
+                switchClicked.innerHTML = "Turn off light";
+                lightStatusOn = !lightStatusOn;
+            }
+            else if(lightStatusOn == true){
+                div1.style.backgroundColor = "grey";
+                switchClicked.innerHTML = "Turn on light";
+                lightStatusOn = !lightStatusOn;
+            }
+        }
+    </script>
+</body>
+</html>
